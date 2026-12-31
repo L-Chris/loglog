@@ -1,0 +1,26 @@
+# Loglog 服务端示例配置。复制为 config.toml 后按需修改。
+# 管理员密码与写入凭据请替换为随机值；生产环境通过部署秘密注入
+# LOGLOG_ADMIN_USERNAME / LOGLOG_ADMIN_PASSWORD 覆盖此处管理员凭据。
+
+listen = "127.0.0.1:8080"
+data_dir = "./data"
+static_dir = "../web/dist"
+retention_days = 7
+# 仅在确认反向代理可信后开启；开启后取 X-Forwarded-For 最右端 IP。
+trust_proxy = false
+
+[admin]
+username = "admin"
+password = "change-me-please"
+
+[limits]
+project_batches_per_minute = 120
+ip_batches_per_minute = 120
+cleanup_batch = 1000
+
+[[projects]]
+id = "demo"
+name = "Demo"
+web_write_key = "demo-web-write-key-0123456789abcdef"
+rust_write_key = "demo-rust-write-key-0123456789abcdef"
+allowed_origins = ["http://localhost:5173"]

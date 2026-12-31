@@ -1,0 +1,12 @@
+.git
+**/target
+**/node_modules
+**/dist
+**/data
+**/*.db
+**/*.db-wal
+**/*.db-shm
+.env
+deploy/.env
+deploy/config.toml
+server/config.toml

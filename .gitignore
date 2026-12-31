@@ -1,0 +1,10 @@
+target/
+data/
+*.db
+*.db-wal
+*.db-shm
+node_modules/
+dist/
+.env
+config.toml
+deploy/config.toml

@@ -1,0 +1,31 @@
+# 内网部署示例。接入现有反向代理网络，
+# 只在容器网络暴露 8080，由 Nginx Proxy Manager 终结 HTTPS。
+# 使用步骤见 ../README.md「容器与部署」。不要提交真实 .env 与 config.toml。
+
+name: loglog
+
+services:
+  loglog:
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    image: loglog:local
+    restart: unless-stopped
+    environment:
+      LOGLOG_ADMIN_USERNAME: ${LOGLOG_ADMIN_USERNAME:?set in deploy/.env}
+      LOGLOG_ADMIN_PASSWORD: ${LOGLOG_ADMIN_PASSWORD:?set in deploy/.env}
+    volumes:
+      - loglog-data:/data
+      - ./config.toml:/etc/loglog/config.toml:ro
+    expose:
+      - "8080"
+    networks:
+      - proxy
+
+networks:
+  proxy:
+    external: true
+    name: ${LOGLOG_PROXY_NETWORK:-proxy}
+
+volumes:
+  loglog-data:
