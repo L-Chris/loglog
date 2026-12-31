@@ -16,7 +16,7 @@
 ## 现场复测
 
 1. 内网 HTTP 请求应跳转至 HTTPS。无凭据访问首页或使用写入 Key 读取项目列表均返回 401。管理员账号和密码位于部署主机的 `deploy/.env`。写入 Key 和网页来源白名单位于 `deploy/config.toml`。两份文件都不应提交。
-2. 用允许的来源运行 [Web 示例](https://github.com/BasixTech/loglog-sdk#浏览器-js)，发送同一会话的一条 info 和一条 error。用 [Rust 客户端](https://github.com/BasixTech/loglog-sdk/tree/main/rust) 对同一用户、不同会话发送一条 info。实测 Web 送达 2 条，Rust 送达 1 条，均无丢弃或积压。
+2. 用允许的来源运行 [Web 示例](https://github.com/L-Chris/loglog-sdk#浏览器-js)，发送同一会话的一条 info 和一条 error。用 [Rust 客户端](https://github.com/L-Chris/loglog-sdk/tree/main/rust) 对同一用户、不同会话发送一条 info。实测 Web 送达 2 条，Rust 送达 1 条，均无丢弃或积压。
 3. 选择 Demo 并按用户筛选，应同时看到 Web 和 Rust。再限定 ERROR，打开详情，点击“查看会话”。实测显示 Web 的两条操作，另一会话的 Rust 事件未混入。消息中的 HTML 标签按原文显示。桌面和 390px 窄屏均检查过。
 4. 重复提交同一批次，首次写入 2 条，第二次重复 2 条。畸形批次整批拒收，越界请求返回 413。敏感字段未进入查询结果。合法来源通过跨域预检，非法来源无法使用 Web 凭据上报。
 5. 执行 `docker compose restart loglog` 后重新查询，已写入的 5 条验收记录仍在。记录将随默认 7 天保留策略清理。代理访问日志在本次验收后为 0 字节。

@@ -5,7 +5,7 @@
 
 用户反馈“刚才保存失败了”。开发者选中项目，输入业务用户 ID，找到报错，再点开同一会话，看到报错前后的操作、版本和错误详情。这条排查路径是第一版的验收主线。
 
-服务端（`server/`，Rust + Axum + SQLx SQLite）、控制台（`web/`，TypeScript + React + Vite）与[Web 与 Rust SDK](https://github.com/BasixTech/loglog-sdk)共用本文的[上报协议 v1](#上报协议-v1)与[请求样例](server/tests/fixtures/batch.json)。
+服务端（`server/`，Rust + Axum + SQLx SQLite）、控制台（`web/`，TypeScript + React + Vite）与[Web 与 Rust SDK](https://github.com/L-Chris/loglog-sdk)共用本文的[上报协议 v1](#上报协议-v1)与[请求样例](server/tests/fixtures/batch.json)。
 
 ## 范围
 
